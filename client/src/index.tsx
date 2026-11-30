@@ -8,6 +8,7 @@ import { ErrorRender } from '@lark-apaas/client-toolkit/components/ErrorRender';
 
 import RoutesComponent from './app.tsx';
 import './index.css';
+import './campus.css';
 import { createPortal } from 'react-dom';
 import { Toaster } from '@client/src/components/ui/sonner';
 

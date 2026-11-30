@@ -1,3 +1,4 @@
+import AuthShell from '@/components/AuthShell';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { logger } from '@lark-apaas/client-toolkit/logger';
@@ -5,7 +6,7 @@ import { toast } from 'sonner';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { GraduationCap, LogIn } from 'lucide-react';
+import { LogIn } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 
 const LoginPage = () => {
@@ -43,22 +44,21 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center px-4">
-      <Card className="w-full max-w-md p-8 shadow-lg">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 mb-4">
-            <GraduationCap className="size-8 text-indigo-600" />
-          </div>
+    <AuthShell>
+      <Card className="auth-card">
+        <div className="auth-heading">
+          <span className="eyebrow">WELCOME BACK</span>
           <h1 className="text-2xl font-bold text-slate-900">欢迎回来</h1>
           <p className="text-sm text-slate-500 mt-2">登录校园论坛，继续你的交流</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label htmlFor="login-field-1" className="block text-sm font-medium text-slate-700 mb-1.5">
               用户名
             </label>
             <Input
+              id="login-field-1"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="请输入用户名"
@@ -67,10 +67,11 @@ const LoginPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            <label htmlFor="login-field-2" className="block text-sm font-medium text-slate-700 mb-1.5">
               密码
             </label>
             <Input
+              id="login-field-2"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -80,7 +81,7 @@ const LoginPage = () => {
           </div>
 
           {error && (
-            <div className="text-sm text-red-500 bg-red-50 px-3 py-2 rounded-md">
+            <div role="alert" className="text-sm text-red-500 bg-red-50 px-3 py-2 rounded-md">
               {error}
             </div>
           )}
@@ -88,7 +89,7 @@ const LoginPage = () => {
           <Button
             type="submit"
             disabled={submitting || !username.trim() || !password}
-            className="w-full bg-indigo-600 hover:bg-indigo-700 gap-2"
+            className="w-full bg-teal-600 hover:bg-teal-700 gap-2"
           >
             <LogIn className="size-4" />
             {submitting ? '登录中...' : '登 录'}
@@ -97,12 +98,12 @@ const LoginPage = () => {
 
         <div className="mt-6 text-center text-sm text-slate-500">
           还没有账号？{' '}
-          <Link to="/register" className="text-indigo-600 hover:text-indigo-700 font-medium">
+          <Link to="/register" className="text-teal-600 hover:text-teal-700 font-medium">
             立即注册
           </Link>
         </div>
       </Card>
-    </div>
+    </AuthShell>
   );
 };
 

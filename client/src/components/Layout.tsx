@@ -9,7 +9,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { GraduationCap, User, Settings, LogOut, Menu, X, LogIn } from 'lucide-react';
+import { GraduationCap, User, Settings, LogOut, Menu, X, LogIn, Compass, Bookmark } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { Image } from '@client/src/components/ui/image';
 
@@ -30,28 +30,30 @@ const Layout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
-      <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="max-w-[1200px] mx-auto px-4 h-14 flex items-center justify-between">
-          <NavLink to="/" className="flex items-center gap-2 font-bold text-indigo-600">
-            <GraduationCap className="size-6" />
-            <span className="text-lg">校园论坛</span>
+    <div className="campus-app">
+      <a className="skip-link" href="#main-content">跳到主要内容</a>
+      <header className="site-header">
+        <div className="header-inner">
+          <NavLink to="/" className="campus-brand">
+            <span className="brand-mark"><GraduationCap /></span>
+            <span>校园论坛<small>CAMPUS COMMUNITY</small></span>
           </NavLink>
 
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="desktop-nav" aria-label="主导航">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors ${
+                `nav-item ${
                   isActive
-                    ? 'text-indigo-600'
-                    : 'text-slate-600 hover:text-indigo-600'
+                    ? 'is-active'
+                    : ''
                 }`
               }
             >
-              首页
+              <Compass className="size-4" /> 校园广场
             </NavLink>
+            <NavLink to={user ? '/profile' : '/login'} className="nav-item"><Bookmark className="size-4" /> 我的空间</NavLink>
           </nav>
 
           <div className="flex items-center gap-3">
@@ -59,6 +61,9 @@ const Layout = () => {
               variant="ghost"
               size="icon"
               className="md:hidden"
+              aria-label={mobileMenuOpen ? '关闭导航' : '打开导航'}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -74,7 +79,7 @@ const Layout = () => {
                       {user.avatarUrl ? (
                         <Image src={user.avatarUrl} alt={user.nickname} className="object-cover w-full h-full rounded-full" />
                       ) : (
-                        <AvatarFallback className="text-xs bg-indigo-100 text-indigo-600">
+                        <AvatarFallback className="text-xs bg-teal-100 text-teal-600">
                           {user.nickname ? getInitials(user.nickname) : 'U'}
                         </AvatarFallback>
                       )}
@@ -120,7 +125,7 @@ const Layout = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-100 px-4 py-3 space-y-2 bg-white">
+          <nav id="mobile-navigation" aria-label="移动导航" className="md:hidden border-t border-slate-100 px-4 py-3 space-y-2 bg-white">
             <NavLink
               to="/"
               end
@@ -128,24 +133,26 @@ const Layout = () => {
               className={({ isActive }) =>
                 `block px-3 py-2 rounded-md text-sm font-medium ${
                   isActive
-                    ? 'bg-indigo-50 text-indigo-600'
+                    ? 'bg-teal-50 text-teal-600'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`
               }
             >
-              首页
+              校园广场
             </NavLink>
-          </div>
+            <NavLink to={user ? '/profile' : '/login'} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm">我的空间</NavLink>
+          </nav>
         )}
       </header>
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 py-6">
+      <main id="main-content" className="site-main">
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 bg-white py-4">
-        <div className="max-w-[1200px] mx-auto px-4 text-center text-sm text-slate-500">
-          © 2026 校园论坛 - 让交流更简单
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <span>校园论坛 <span className="footer-divider">/</span> 让交流，在校园发生。</span>
+          <span>© 2026 Campus Community</span>
         </div>
       </footer>
     </div>

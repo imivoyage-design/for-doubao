@@ -182,7 +182,7 @@ const CreatePostPage = () => {
             <Button
               type="submit"
               disabled={submitting || !title.trim() || !content.trim() || !categoryId}
-              className="bg-indigo-600 hover:bg-indigo-700 gap-2"
+              className="bg-teal-600 hover:bg-teal-700 gap-2"
             >
               <Send className="size-4" />
               {submitting ? '发布中...' : '发布帖子'}

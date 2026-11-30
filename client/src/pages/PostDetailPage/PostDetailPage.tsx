@@ -259,7 +259,7 @@ const PostDetailPage = () => {
         onClick={() =>
           setReplyTo({ commentId: comment.id, authorName: comment.authorName })
         }
-        className="text-xs text-indigo-600 hover:text-indigo-700 flex items-center gap-1"
+        className="text-xs text-teal-600 hover:text-teal-700 flex items-center gap-1"
       >
         <MessageCircle className="size-3.5" />
         回复
@@ -289,7 +289,7 @@ const PostDetailPage = () => {
     return (
       <Card className="p-8 text-center">
         <p className="text-red-500">{error || '帖子不存在'}</p>
-        <Button className="mt-4 bg-indigo-600 hover:bg-indigo-700" onClick={() => navigate('/')}>
+        <Button className="mt-4 bg-teal-600 hover:bg-teal-700" onClick={() => navigate('/')}>
           返回首页
         </Button>
       </Card>
@@ -297,15 +297,14 @@ const PostDetailPage = () => {
   }
 
    return (
-     <div className="space-y-6">
+     <div className="detail-page space-y-6">
        {/* 返回按钮 */}
        <Button variant="ghost" onClick={() => navigate(-1)} className="gap-2">
-         <ArrowLeft className="size-4" />
          返回
        </Button>
 
       {/* 帖子内容 */}
-      <Card className="p-6">
+      <Card className="detail-article">
         <div className="flex items-start justify-between mb-4 gap-4 flex-wrap">
           <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="secondary">{post.categoryName}</Badge>
@@ -430,7 +429,7 @@ const PostDetailPage = () => {
               <span>回复 @{replyTo.authorName}</span>
               <button
                 onClick={() => setReplyTo(null)}
-                className="text-indigo-600 hover:underline"
+                className="text-teal-600 hover:underline"
               >
                 取消
               </button>
@@ -460,7 +459,7 @@ const PostDetailPage = () => {
             <Button
               onClick={handleSubmitComment}
               disabled={!commentText.trim() || submittingComment || currentUser?.isMuted}
-              className="self-end bg-indigo-600 hover:bg-indigo-700 shrink-0"
+              className="self-end bg-teal-600 hover:bg-teal-700 shrink-0"
             >
               <Send className="size-4" />
               发表

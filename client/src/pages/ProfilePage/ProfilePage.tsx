@@ -209,7 +209,8 @@ const ProfilePage = () => {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      <Card className="p-4 sm:p-6">
+      <div className="page-intro"><span className="eyebrow">MY CAMPUS SPACE</span><h1>我的校园空间</h1><p>收藏喜欢的瞬间，也留下自己的故事。</p></div>
+      <Card className="profile-summary p-4 sm:p-6">
         {/* Desktop layout */}
         <div className="hidden sm:flex items-center gap-5">
           <Avatar className="size-16 shrink-0">
@@ -220,7 +221,7 @@ const ProfilePage = () => {
                 className="object-cover w-full h-full rounded-full"
               />
             ) : (
-              <AvatarFallback className="text-xl bg-indigo-100 text-indigo-600">
+              <AvatarFallback className="text-xl bg-teal-100 text-teal-600">
                 {displayName ? getInitials(displayName) : 'U'}
               </AvatarFallback>
             )}
@@ -229,7 +230,7 @@ const ProfilePage = () => {
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">
               {displayName}
               {authUser?.role === 'admin' && (
-                <Badge variant="outline" className="text-xs text-indigo-600 border-indigo-200 bg-indigo-50">管理员</Badge>
+                <Badge variant="outline" className="text-xs text-teal-600 border-teal-200 bg-teal-50">管理员</Badge>
               )}
               {profile?.isMuted && (
                 <Badge variant="destructive" className="text-xs">已禁言</Badge>
@@ -284,7 +285,7 @@ const ProfilePage = () => {
                   className="object-cover w-full h-full rounded-full"
                 />
               ) : (
-                <AvatarFallback className="text-lg bg-indigo-100 text-indigo-600">
+                <AvatarFallback className="text-lg bg-teal-100 text-teal-600">
                   {displayName ? getInitials(displayName) : 'U'}
                 </AvatarFallback>
               )}
@@ -293,7 +294,7 @@ const ProfilePage = () => {
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
                 <span className="break-words">{displayName}</span>
                 {authUser?.role === 'admin' && (
-                  <Badge variant="outline" className="text-xs text-indigo-600 border-indigo-200 bg-indigo-50">管理员</Badge>
+                  <Badge variant="outline" className="text-xs text-teal-600 border-teal-200 bg-teal-50">管理员</Badge>
                 )}
                 {profile?.isMuted && (
                   <Badge variant="destructive" className="text-xs">已禁言</Badge>

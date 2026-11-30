@@ -161,7 +161,7 @@ const AdminPage = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-bold text-slate-900">管理后台</h1>
+      <div className="page-intro"><span className="eyebrow">COMMUNITY MANAGEMENT</span><h1>社区管理</h1><p>让真诚的分享，在友善的校园里发生。</p></div>
 
       {authLoading && (
         <Card className="p-8 animate-pulse">
@@ -177,7 +177,7 @@ const AdminPage = () => {
           </p>
           <Button
             onClick={() => navigate('/login')}
-            className="bg-indigo-600 hover:bg-indigo-700"
+            className="bg-teal-600 hover:bg-teal-700"
           >
             去登录
           </Button>

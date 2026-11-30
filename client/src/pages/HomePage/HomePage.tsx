@@ -1,5 +1,7 @@
+import CampusArtwork from '@/components/CampusArtwork';
+import { Link } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { logger } from '@lark-apaas/client-toolkit/logger';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -33,20 +35,24 @@ import {
   FileText,
   ChevronDown,
   ChevronUp,
+  Hash,
+  Sparkles,
+  Coffee,
+  BookOpen,
+  ShieldCheck,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+
 import * as api from '@/api/posts';
 import * as categoriesApi from '@/api/categories';
 import CreatePostCard from './CreatePostCard';
 import type { Category, Post } from '@shared/api.interface';
 
 const HomePage = () => {
-  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
 
@@ -100,6 +106,8 @@ const HomePage = () => {
   useEffect(() => {
     fetchPosts();
   }, [fetchPosts]);
+
+  useEffect(() => { setSearchInput(keyword); }, [keyword]);
 
   const totalPages = Math.ceil(total / pageSize);
 
@@ -225,228 +233,75 @@ const HomePage = () => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row gap-6">
-      <aside className="w-full md:w-56 shrink-0">
-        <Card className="p-4">
-          <div
-            className="flex items-center justify-between cursor-pointer md:cursor-default"
-            onClick={() => setCategoryExpanded((v) => !v)}
-          >
-            <div className="flex items-center gap-2 min-w-0">
-              <h3 className="text-sm font-semibold text-slate-800">分类</h3>
-              {categoryId && (
-                <Badge
-                  variant="secondary"
-                  className="text-xs font-normal truncate max-w-[120px]"
-                >
-                  {currentCategoryName}
-                </Badge>
-              )}
-            </div>
-            <button
-              type="button"
-              className="md:hidden text-slate-400 hover:text-slate-600 transition-colors"
-              aria-label={categoryExpanded ? '收起分类' : '展开分类'}
-            >
-              {categoryExpanded ? (
-                <ChevronUp className="size-5" />
-              ) : (
-                <ChevronDown className="size-5" />
-              )}
-            </button>
-          </div>
-          <div className="hidden md:block mt-3">
-            <div className="space-y-1">
-              <button
-                onClick={() => handleCategoryClick('')}
-                className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                  !categoryId
-                    ? 'bg-indigo-50 text-indigo-600 font-medium'
-                    : 'text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                全部帖子
-              </button>
-              {categories.map((cat: Category) => (
-                <button
-                  key={cat.id}
-                  onClick={() => handleCategoryClick(cat.id)}
-                  className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                    categoryId === cat.id
-                      ? 'bg-indigo-50 text-indigo-600 font-medium'
-                      : 'text-slate-600 hover:bg-slate-50'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          </div>
-          <AnimatePresence initial={false}>
-            {categoryExpanded && (
-              <motion.div
-                key="mobile-categories"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-                className="md:hidden overflow-hidden"
-              >
-                <div className="space-y-1 pt-3">
-                  <button
-                    onClick={() => handleCategoryClick('')}
-                    className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                      !categoryId
-                        ? 'bg-indigo-50 text-indigo-600 font-medium'
-                        : 'text-slate-600 hover:bg-slate-50'
-                    }`}
-                  >
-                    全部帖子
-                  </button>
-                  {categories.map((cat: Category) => (
-                    <button
-                      key={cat.id}
-                      onClick={() => handleCategoryClick(cat.id)}
-                      className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                        categoryId === cat.id
-                          ? 'bg-indigo-50 text-indigo-600 font-medium'
-                          : 'text-slate-600 hover:bg-slate-50'
-                      }`}
-                    >
-                      {cat.name}
-                    </button>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </Card>
-      </aside>
-
-      <div className="flex-1 min-w-0">
-        <CreatePostCard categories={categories} onPosted={fetchPosts} />
-
-        <div className="flex flex-col sm:flex-row gap-3 mb-4">
-          <form onSubmit={handleSearch} className="flex-1">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-              <Input
-                value={searchInput}
-                onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="搜索帖子关键词..."
-                className="pl-10"
-              />
-            </div>
-          </form>
-          <div className="flex gap-2">
-            <Button
-              variant={sortBy === 'latest' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => handleSortChange('latest')}
-              className={sortBy === 'latest' ? 'bg-indigo-600 hover:bg-indigo-700' : ''}
-            >
-              <Clock className="size-4" />
-              最新
-            </Button>
-            <Button
-              variant={sortBy === 'hot' ? 'default' : 'outline'}
-              size="sm"
-              onClick={() => handleSortChange('hot')}
-              className={sortBy === 'hot' ? 'bg-indigo-600 hover:bg-indigo-700' : ''}
-            >
-              <TrendingUp className="size-4" />
-              最热
-            </Button>
-          </div>
+    <div className="home-page">
+      <section className="campus-hero" aria-labelledby="welcome-title">
+        <div className="hero-copy">
+          <span className="eyebrow">OUR CAMPUS, OUR STORIES</span>
+          <h1 id="welcome-title">让校园生活，<br />多一点<span>共鸣。</span></h1>
+          <p>新鲜事、小烦恼、好想法，<br className="sm:hidden" />都能在这里找到同频的回应。</p>
+          <a className="hero-action" href="#create-post"><Sparkles size={17} /> 分享校园日常</a>
         </div>
+        <CampusArtwork className="hero-artwork" />
+        <span className="hero-note">在这里，遇见校园的另一面。</span>
+      </section>
 
-        {loading ? (
-          <div className="space-y-4">
-            {[...Array(5)].map((_, i) => (
-              <Card key={i} className="p-4 animate-pulse">
-                <div className="h-5 bg-slate-200 rounded w-3/4 mb-2" />
-                <div className="h-4 bg-slate-100 rounded w-full mb-2" />
-                <div className="h-4 bg-slate-100 rounded w-2/3" />
-              </Card>
-            ))}
-          </div>
-        ) : error ? (
-          <Card className="p-8 text-center text-red-500">{error}</Card>
-        ) : posts.length === 0 ? (
-          <Card className="p-8">
-            <Empty>
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FileText className="size-6" />
-                </EmptyMedia>
-                <EmptyTitle>暂无帖子</EmptyTitle>
-                <EmptyDescription>
-                  {keyword ? '没有找到匹配的帖子，试试其他关键词' : '快来发布第一篇帖子吧'}
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          </Card>
-        ) : (
-          <>
-            <div className="space-y-4">
-              {posts.map((post: Post) => (
-                <Card
-                  key={post.id}
-                  className="p-4 hover:shadow-md transition-shadow cursor-pointer"
-                  onClick={() => {
-                    if (post.id) navigate(`/post/${post.id}`);
-                  }}
-                >
-                   <div className="flex items-start gap-3">
-                     <div className="flex-1 min-w-0">
-                       <div className="flex items-center gap-2 mb-2 flex-wrap">
-                         <h3 className="text-lg font-semibold text-slate-900 truncate">
-                           {post.title}
-                         </h3>
-                         <Badge variant="secondary" className="shrink-0">
-                           {post.categoryName}
-                         </Badge>
-                       </div>
-                       <p className="text-sm text-slate-600 line-clamp-2 mb-3">
-                         {truncateContent(post.content, 100)}
-                       </p>
-                       <div className="flex items-center gap-4 text-xs text-slate-500 flex-wrap">
-                         <span>{post.authorName}</span>
-                         <span>{formatDate(post.createdAt)}</span>
-                         <span className="flex items-center gap-1">
-                           <Eye className="size-3.5" />
-                           {post.viewCount}
-                         </span>
-                         <span className="flex items-center gap-1">
-                           <Heart className="size-3.5" />
-                           {post.likeCount}
-                         </span>
-                         <span className="flex items-center gap-1">
-                           <MessageSquare className="size-3.5" />
-                           {post.commentCount}
-                         </span>
-                         <span className="flex items-center gap-1">
-                           <Bookmark className="size-3.5" />
-                           {post.favoriteCount}
-                         </span>
-                       </div>
-                     </div>
-                     {post.images && post.images.length > 0 && (
-                       <div className="shrink-0 size-20 sm:size-24 rounded-md overflow-hidden bg-slate-100">
-                         <Image
-                           src={post.images[0]}
-                           alt={post.title}
-                           className="w-full h-full object-cover"
-                         />
-                       </div>
-                     )}
-                   </div>
-                </Card>
-              ))}
+      <div className="community-grid">
+        <aside className="category-sidebar" aria-label="帖子分类">
+          <Card className="category-card">
+            <div className="sidebar-heading"><span className="eyebrow">EXPLORE</span><h2>发现校园</h2></div>
+            <button type="button" className="category-toggle" onClick={() => setCategoryExpanded(v => !v)} aria-expanded={categoryExpanded} aria-controls="category-list">
+              {currentCategoryName || '选择分类'} {categoryExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+            </button>
+            <div id="category-list" className={`category-list ${categoryExpanded ? 'is-expanded' : ''}`}>
+              <button className={`category-item ${!categoryId ? 'is-active' : ''}`} aria-pressed={!categoryId} onClick={() => handleCategoryClick('')}><span className="category-icon"><Hash size={18} /></span> 全部帖子</button>
+              {categories.map((cat, index) => {
+                const Icon = [Coffee, BookOpen, MessageSquare, Sparkles][index % 4];
+                return <button key={cat.id} className={`category-item ${categoryId === cat.id ? 'is-active' : ''}`} aria-pressed={categoryId === cat.id} onClick={() => handleCategoryClick(cat.id)}><span className="category-icon"><Icon size={18} /></span>{cat.name}</button>;
+              })}
             </div>
-            {renderPagination()}
-          </>
-        )}
+            <div className="sidebar-signoff"><BookOpen size={22} />每一种校园生活<br />都值得被看见。</div>
+          </Card>
+        </aside>
+
+        <section className="feed-column" aria-label="校园帖子">
+          <div id="create-post" className="composer-anchor"><CreatePostCard categories={categories} onPosted={fetchPosts} /></div>
+          <div className="feed-heading"><div><span className="eyebrow">CAMPUS FEED</span><h2>{currentCategoryName || '校园动态'}</h2></div><span className="feed-count" aria-live="polite">{loading ? '正在加载' : error ? '暂时无法加载' : `${total} 篇讨论`}</span></div>
+          <div className="feed-toolbar">
+            <form onSubmit={handleSearch} className="feed-search" role="search">
+              <Search size={18} aria-hidden="true" />
+              <Input aria-label="搜索校园帖子" value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="搜一搜，校园里有什么新鲜事" />
+              <button type="submit" aria-label="提交搜索">搜索</button>
+            </form>
+            <div className="sort-tabs" aria-label="排序方式">
+              <button className={sortBy === 'latest' ? 'is-active' : ''} aria-pressed={sortBy === 'latest'} onClick={() => handleSortChange('latest')}><Clock size={15} />最新</button>
+              <button className={sortBy === 'hot' ? 'is-active' : ''} aria-pressed={sortBy === 'hot'} onClick={() => handleSortChange('hot')}><TrendingUp size={15} />最热</button>
+            </div>
+          </div>
+          {loading ? (
+            <div className="space-y-3" role="status" aria-label="正在加载帖子">{[0, 1, 2].map(i => <Card key={i} className="p-6 animate-pulse"><div className="h-4 bg-slate-200 rounded w-1/3 mb-4" /><div className="h-5 bg-slate-100 rounded w-3/4 mb-3" /><div className="h-4 bg-slate-100 rounded w-full" /></Card>)}</div>
+          ) : error ? (
+            <Card className="feed-empty" role="alert"><FileText size={30} /><h3>暂时没有连上校园</h3><p>{error}</p><Button variant="outline" onClick={fetchPosts}>重新加载</Button></Card>
+          ) : posts.length === 0 ? (
+            <Card className="feed-empty"><Empty><EmptyHeader><EmptyMedia variant="icon"><MessageSquare className="size-6" /></EmptyMedia><EmptyTitle>{keyword ? '暂时没有找到相关讨论' : '故事，从第一篇分享开始'}</EmptyTitle><EmptyDescription>{keyword ? '换一个关键词，或看看其他分类。' : '今天的校园里，有什么值得分享的小事？'}</EmptyDescription></EmptyHeader></Empty></Card>
+          ) : (
+            <>
+              <div className="post-list">{posts.map(post => (
+                <article key={post.id} className="post-card">
+                  <div className="post-author"><span className="author-avatar" aria-hidden="true">{post.authorName?.slice(0, 1) || '同'}</span><span>{post.authorName}<time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time></span><Badge variant="secondary">{post.categoryName}</Badge></div>
+                  <div className="post-preview"><div className="post-copy"><h3><Link to={`/post/${post.id}`}>{post.title}</Link></h3><p>{truncateContent(post.content, 140)}</p></div>{post.images?.length > 0 && <Image src={post.images[0]} alt={post.title} className="post-thumbnail" />}</div>
+                  <div className="post-metrics"><span title="浏览量"><Eye size={15} />{post.viewCount}<span className="sr-only">次浏览</span></span><span title="评论"><MessageSquare size={15} />{post.commentCount}<span className="sr-only">条评论</span></span><span title="点赞"><Heart size={15} />{post.likeCount}<span className="sr-only">次点赞</span></span><span title="收藏"><Bookmark size={15} />{post.favoriteCount}<span className="sr-only">次收藏</span></span></div>
+                </article>
+              ))}</div>
+              {renderPagination()}
+            </>
+          )}
+        </section>
+
+        <aside className="community-aside" aria-label="社区指南">
+          <Card className="welcome-card"><span className="aside-icon"><Coffee size={22} /></span><h2>课间，来坐坐。</h2><p>从一道难题，到一场日落。<br />校园的每一面，都有人和你一起发现。</p><Link to="/register">加入我们的校园</Link></Card>
+          <Card className="community-guide"><span className="eyebrow">A LITTLE REMINDER</span><h2><ShieldCheck size={19} /> 好的交流，从你开始</h2><div><strong>真诚分享</strong><p>记录自己的经历，让信息更有价值。</p></div><div><strong>尊重不同</strong><p>观点可以不同，表达保持友善。</p></div><div><strong>保护隐私</strong><p>分享之前，留意自己与他人的个人信息。</p></div></Card>
+          <p className="aside-footnote">把平凡的日子，<br />聊成难忘的校园时光。</p>
+        </aside>
       </div>
     </div>
   );

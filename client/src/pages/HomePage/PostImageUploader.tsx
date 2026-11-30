@@ -157,7 +157,7 @@ const PostImageUploader = ({ images, onChange, disabled }: PostImageUploaderProp
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="size-20 rounded-md border-2 border-dashed border-slate-300 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-400 hover:text-indigo-500 transition-colors flex flex-col items-center justify-center gap-1"
+            className="size-20 rounded-md border-2 border-dashed border-slate-300 hover:border-teal-400 hover:bg-teal-50/50 text-slate-400 hover:text-teal-500 transition-colors flex flex-col items-center justify-center gap-1"
           >
             <Image className="size-5" />
             <span className="text-xs">添加图片</span>

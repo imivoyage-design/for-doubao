@@ -159,7 +159,7 @@ export const PostsManagementTab = ({
                         <Button
                           size="sm"
                           variant="default"
-                          className="h-7 bg-indigo-600 hover:bg-indigo-700"
+                          className="h-7 bg-teal-600 hover:bg-teal-700"
                           onClick={() => handleSaveCategory(post.id)}
                         >
                           <CheckCircle className="size-3.5" />
@@ -178,7 +178,7 @@ export const PostsManagementTab = ({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-7 w-7 text-slate-500 hover:text-indigo-600"
+                          className="h-7 w-7 text-slate-500 hover:text-teal-600"
                           onClick={() => handleStartEditCategory(post)}
                         >
                           <Edit3 className="size-3.5" />
@@ -228,7 +228,7 @@ export const PostsManagementTab = ({
                       <Button
                         size="sm"
                         variant="default"
-                        className="h-8 bg-indigo-600 hover:bg-indigo-700"
+                        className="h-8 bg-teal-600 hover:bg-teal-700"
                         onClick={() => handleSaveCategory(post.id)}
                       >
                         <CheckCircle className="size-3.5" />
@@ -251,7 +251,7 @@ export const PostsManagementTab = ({
                         <Button
                           size="icon"
                           variant="ghost"
-                          className="h-8 w-8 text-slate-500 hover:text-indigo-600"
+                          className="h-8 w-8 text-slate-500 hover:text-teal-600"
                           onClick={() => handleStartEditCategory(post)}
                         >
                           <Edit3 className="size-4" />

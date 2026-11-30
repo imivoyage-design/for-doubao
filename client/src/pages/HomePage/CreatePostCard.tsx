@@ -74,19 +74,20 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
   };
 
   return (
-    <Card className="p-4 mb-4">
+    <Card className="composer-card">
       {user ? (
         postFormOpen ? (
-          <form onSubmit={handleCreatePost} className="space-y-3">
+          <form onSubmit={handleCreatePost} className="space-y-3" aria-label="发布新帖">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-slate-800 flex items-center gap-2">
-                <PenSquare className="size-4 text-indigo-600" />
+                <PenSquare className="size-4 text-teal-600" />
                 发布新帖
               </h3>
               <Button
                 variant="ghost"
                 size="icon"
                 type="button"
+                aria-label="收起发帖表单"
                 onClick={() => setPostFormOpen(false)}
               >
                 <X className="size-4" />
@@ -104,6 +105,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
               </div>
             )}
             <Input
+              aria-label="帖子标题"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="帖子标题..."
@@ -112,7 +114,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
             />
             <div className="flex gap-2">
               <Select value={newCategoryId} onValueChange={setNewCategoryId}>
-                <SelectTrigger className="w-40">
+                <SelectTrigger className="w-40" aria-label="帖子分类">
                   <SelectValue placeholder="选择分类" />
                 </SelectTrigger>
                 <SelectContent>
@@ -125,6 +127,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
               </Select>
             </div>
              <Textarea
+               aria-label="帖子正文"
                value={newContent}
                onChange={(e) => setNewContent(e.target.value)}
                placeholder="分享你的想法..."
@@ -137,7 +140,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
                disabled={user.isMuted}
              />
             {postError && (
-              <div className="text-sm text-red-500 bg-red-50 px-3 py-2 rounded-md">
+              <div role="alert" className="text-sm text-red-500 bg-red-50 px-3 py-2 rounded-md">
                 {postError}
               </div>
             )}
@@ -152,7 +155,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
               <Button
                 type="submit"
                 disabled={submitting || !newTitle.trim() || !newContent.trim() || user.isMuted}
-                className="bg-indigo-600 hover:bg-indigo-700 gap-2"
+                className="bg-teal-600 hover:bg-teal-700 gap-2"
               >
                 <Send className="size-4" />
                 {submitting ? '发布中...' : '发布帖子'}
@@ -162,13 +165,13 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
         ) : (
           <button
             onClick={() => setPostFormOpen(true)}
-            className="w-full flex items-center gap-3 px-3 py-3 rounded-lg border-2 border-dashed border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/50 transition-colors text-left group"
+            className="w-full flex items-center gap-3 px-3 py-3 rounded-lg border-2 border-dashed border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 transition-colors text-left group"
           >
-            <div className="size-8 rounded-full bg-indigo-50 flex items-center justify-center group-hover:bg-indigo-100 transition-colors">
-              <PenSquare className="size-4 text-indigo-500" />
+            <div className="size-8 rounded-full bg-teal-50 flex items-center justify-center group-hover:bg-teal-100 transition-colors">
+              <PenSquare className="size-4 text-teal-500" />
             </div>
-            <span className="text-slate-400 group-hover:text-indigo-600 transition-colors text-sm">
-              有什么想分享的？点击发布新帖...
+            <span className="text-slate-400 group-hover:text-teal-600 transition-colors text-sm">
+              今天，有什么想和同学们分享？
             </span>
           </button>
         )
@@ -178,7 +181,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
             <div className="size-8 rounded-full bg-slate-100 flex items-center justify-center">
               <PenSquare className="size-4 text-slate-400" />
             </div>
-            <span className="text-sm text-slate-500">登录后即可发布帖子</span>
+            <span className="text-sm text-slate-500">你的校园故事，值得被听见。</span>
           </div>
           <Button
             variant="outline"
@@ -187,7 +190,7 @@ const CreatePostCard = ({ categories, onPosted }: CreatePostCardProps) => {
             onClick={() => navigate('/login')}
           >
             <LogIn className="size-4" />
-            登录
+            登录后分享
           </Button>
         </div>
       )}

@@ -75,7 +75,7 @@ const EditProfilePanel = ({ profile, onSaved }: EditProfilePanelProps) => {
   return (
     <Card className="p-4 sm:p-6">
       <h3 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
-        <User className="size-4 text-indigo-600" />
+        <User className="size-4 text-teal-600" />
         修改个人信息
       </h3>
       <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -137,7 +137,7 @@ const EditProfilePanel = ({ profile, onSaved }: EditProfilePanelProps) => {
         <Button
           type="submit"
           disabled={savingProfile}
-          className="bg-indigo-600 hover:bg-indigo-700 gap-2 w-full sm:w-auto"
+          className="bg-teal-600 hover:bg-teal-700 gap-2 w-full sm:w-auto"
         >
           <Save className="size-4" />
           {savingProfile ? '保存中...' : '保存修改'}

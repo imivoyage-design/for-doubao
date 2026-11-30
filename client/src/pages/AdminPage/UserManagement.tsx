@@ -251,7 +251,7 @@ export const UserManagementTable = ({
                       variant="outline"
                       className={`text-xs ${
                         u.role === 'admin'
-                          ? 'border-indigo-200 text-indigo-600 bg-indigo-50'
+                          ? 'border-teal-200 text-teal-600 bg-teal-50'
                           : ''
                       }`}
                     >
@@ -321,7 +321,7 @@ export const UserManagementTable = ({
                     variant="outline"
                     className={`text-xs ${
                       u.role === 'admin'
-                        ? 'border-indigo-200 text-indigo-600 bg-indigo-50'
+                        ? 'border-teal-200 text-teal-600 bg-teal-50'
                         : ''
                     }`}
                   >
