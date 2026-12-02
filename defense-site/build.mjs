@@ -1,8 +1,13 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-const names=fs.readdirSync('.').filter(n=>/^payload-\d+\.txt$/.test(n)).sort();
-if(!names.length)throw Error('Missing site payload');
-const data=names.map(n=>fs.readFileSync(n,'utf8')).join('');
-fs.mkdirSync('public',{recursive:true});
-fs.writeFileSync('public/index.html',zlib.gunzipSync(Buffer.from(data,'base64')));
+
+const root = new URL('./', import.meta.url);
+const payloads = fs.readdirSync(root).filter(name => /^payload-\d+\.txt$/.test(name)).sort();
+if (payloads.length === 0) throw new Error('Missing site payload');
+const base64 = payloads.map(name => fs.readFileSync(new URL(name, root), 'utf8')).join('');
+const html = zlib.gunzipSync(Buffer.from(base64, 'base64'));
+const output = new URL('public/', root);
+fs.mkdirSync(output, { recursive: true });
+fs.writeFileSync(new URL('index.html', output), html);
+fs.copyFileSync(new URL('favicon.svg', root), new URL('favicon.svg', output));
 console.log('Built campus defense demo');
